@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Italiana - Restaurante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;color:#333;background:burlywood;}
+    header{
+      position:fixed;top:0;width:100%;z-index:100;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:20px 50px;transition:background 0.3s;
+    }
+    header.scrolled{background:rgba(0,0,0,0.7);}
+    header a.logo{font-size:1.5rem;color:#fff;text-decoration:none;font-weight:700;}
+    nav a{color:black ;margin:0 15px;text-decoration:none;font-weight:500;}
+    nav a:hover{color:#d62828;}
+    .hero{
+      height:100vh;
+      background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1950&q=80') no-repeat center/cover;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;color:whitesmoke;padding:0 20px;
+    }
+    .hero h1{font-size:3rem;margin-bottom:20px;}
+    .hero p{font-size:1.2rem;margin-bottom:30px;}
+    .btn{background:black;color:whitesmoke;padding:12px 25px;border:none;border-radius:5px;font-size:1rem;text-decoration:none;}
+    section{padding:80px 50px;max-width:1200px;margin:auto;}
+    h2{text-align:center;font-size:2rem;margin-bottom:50px;color:#d62828;}
+    .menu-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;
+    }
+    .menu-item{
+      position:relative;overflow:hidden;border-radius:10px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+    .menu-item img{width:100%;height:250px;object-fit:cover;transition:transform .3s;}
+    .menu-item:hover img{transform:scale(1.1);}
+    .menu-item-info{
+      position:absolute;bottom:0;width:100%;
+      background:rgba(0,0,0,0.6);color:#fff;padding:15px;text-align:center;
+    }
+    .info{text-align:center;font-size:1.1rem;line-height:1.8;}
+    /* Formulario */
+    .form-container{
+      max-width:600px;margin:auto;background:papayawhip;padding:40px;border-radius:10px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    }
+    form input, form select, form button{
+      width:100%;padding:12px;margin-bottom:20px;
+      border:1px solid #ccc;border-radius:5px;font-size:1rem;
+    }
+    form button{background:#d62828;color:gray;border:none;cursor:pointer;transition:0.3s;}
+    form button:hover{background:#b31d1d;}
+    footer{background:#111;color:gray;text-align:center;padding:40px 20px;margin-top:50px;}
+    /* Responsive */
+    @media(max-width:768px){
+      header{padding:20px;}
+      .hero h1{font-size:2rem;}
+      .hero p{font-size:1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <a href="#" class="logo">La Italiana</a>
+  <nav>
+    <a href="#menu">Menú</a>
+    <a href="#info">Información</a>
+    <a href="#reservas">Reservas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" data-aos="fade-up">
+  <div>
+    <h1>Sabores auténticos de Italia</h1>
+    <p>Disfruta de una experiencia culinaria única con nuestras recetas tradicionales.</p>
+    <a href="#reservas" class="btn">Reservar ahora</a>
+  </div>
+</section>
+
+<section id="menu" data-aos="fade-up">
+  <h2>Nuestro Menú</h2>
+  <div class="menu-grid">
+    <div class="menu-item" data-aos="zoom-in">
+      <img src="https://images.unsplash.com/photo-1603079842982-4e44f9201739?auto=format&fit=crop&w=800&q=80" alt="Pizza Margarita">
+      <div class="menu-item-info">
+        <h3>Pizza Margarita</h3>
+        <p>$12.00</p>
+      </div>
+    </div>
+    <div class="menu-item" data-aos="zoom-in" data-aos-delay="100">
+      <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="Pasta Carbonara">
+      <div class="menu-item-info">
+        <h3>Pasta Carbonara</h3>
+        <p>$15.00</p>
+      </div>
+    </div>
+    <div class="menu-item" data-aos="zoom-in" data-aos-delay="200">
+      <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="Lasagna">
+      <div class="menu-item-info">
+        <h3>Lasagna Tradicional</h3>
+        <p>$14.00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info" class="info" data-aos="fade-up">
+  <h2>Información</h2>
+  <p><strong>Dirección:</strong> Av. Italia 1234, Ciudad</p>
+  <p><strong>Horario:</strong> Lunes a Domingo: 12:00 - 23:00</p>
+  <p><strong>Pagos:</strong> Efectivo, Tarjetas, Pagos móviles</p>
+</section>
+
+<section id="reservas" data-aos="fade-up">
+  <h2>Reservas</h2>
+  <div class="form-container">
+    <form id="reserva-form" action="https://formspree.io/f/xyzabcd" method="POST">
+  <input type="text" name="nombre" placeholder="Nombre completo" required>
+  <input type="email" name="email" placeholder="Correo electrónico" required>
+  <input type="tel" name="telefono" placeholder="Teléfono" required>
+  <input type="date" name="fecha" required>
+  <input type="time" name="hora" required>
+  <select name="personas" required>
+    <option value="">Número de personas</option>
+    <option value="1">1 Persona</option>
+    <option value="2">2 Personas</option>
+    <option value="3">3 Personas</option>
+    <option value="4">4 Personas</option>
+    <option value="5+">5 o más</option>
+  </select>
+  <button type="submit">Reservar Mesa</button>
+</form>
+
+<!-- Mensaje de éxito oculto -->
+<p id="mensaje-exito" style="display:none; color:green; font-weight:bold; margin-top:10px;">
+  ¡Gracias! Tu reserva fue enviada correctamente.
+</p>
+<script>
+  const form = document.getElementById('reserva-form');
+  const mensajeExito = document.getElementById('mensaje-exito');
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault(); // Evita recargar la página
+
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: form.method,
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.reset(); // Limpia los campos
+      mensajeExito.style.display = 'block'; // Muestra el mensaje
+      setTimeout(() => mensajeExito.style.display = 'none', 5000); // Oculta en 5 seg
+    } else {
+      alert('Hubo un problema al enviar la reserva. Inténtalo de nuevo.');
+    }
+  });
+</script>
+  </div>
+</section>
+
+<section id="contacto" class="info" data-aos="fade-up">
+  <h2>Contacto</h2>
+  <p>Tel: +54 11 1234-5678</p>
+  <p>Email: contacto@laitaliana.com</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 La Italiana - Todos los derechos reservados</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({duration:1000, once:true});
+  window.addEventListener('scroll', function(){
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+
+</body>
+</html>
